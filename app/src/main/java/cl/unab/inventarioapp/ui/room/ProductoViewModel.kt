@@ -3,18 +3,38 @@ package cl.unab.inventarioapp.ui.room
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
 import cl.unab.inventarioapp.data.db.entity.Producto
 import cl.unab.inventarioapp.data.db.repository.ProductoRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class ProductoViewModel(private val repository: ProductoRepository) : ViewModel() {
 
-    val productos: LiveData<List<Producto>> = repository.getAllProductos.asLiveData()
+    private val _productos = MutableLiveData<List<Producto>>()
+    val productos: LiveData<List<Producto>> = _productos
+
+    private val _cargando = MutableLiveData(false)
+    val cargando: LiveData<Boolean> = _cargando
 
     private val _error = MutableLiveData<String?>(null)
     val error: LiveData<String?> = _error
+
+    fun cargarProductos() {
+        viewModelScope.launch(Dispatchers.IO) {
+            _cargando.postValue(true)
+            try {
+                val lista = repository.getAllProductos()
+                _productos.postValue(lista)
+                _error.postValue(null)
+            } catch (e: Exception) {
+                _error.postValue("ERROR al cargar: ${e.message}")
+            } finally {
+                _cargando.postValue(false)
+            }
+        }
+
+    }
 
     fun insertarProducto(nombre: String, descripcion: String, cantidad: Int, precio: Int) {
         _error.postValue(null)
@@ -39,6 +59,7 @@ class ProductoViewModel(private val repository: ProductoRepository) : ViewModel(
                 )
 
                 repository.insertar(nuevoProducto)
+                cargarProductos()
                 _error.postValue(null)
             } catch (e: Exception) {
                 _error.postValue("ERROR al crear: ${e.message}")
@@ -82,6 +103,7 @@ class ProductoViewModel(private val repository: ProductoRepository) : ViewModel(
             try {
 
                 repository.eliminar(producto)
+                cargarProductos()
                 _error.postValue(null)
             } catch (e: Exception) {
                 _error.postValue("ERROR al eliminar: ${e.message}")

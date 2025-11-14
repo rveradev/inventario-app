@@ -8,6 +8,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -16,6 +19,7 @@ import cl.unab.inventarioapp.data.db.entity.Producto
 import cl.unab.inventarioapp.data.db.repository.ProductoRepository
 import cl.unab.inventarioapp.databinding.FragmentRoomBinding
 import cl.unab.inventarioapp.ui.room.ProductoAdapter
+import kotlinx.coroutines.launch
 
 
 class RoomFragment : Fragment() {
@@ -74,6 +78,8 @@ class RoomFragment : Fragment() {
     }
 
     private fun setupObserver(){
+        viewModel.productos
+
         viewModel.productos.observe(viewLifecycleOwner) {
             productoAdapter.submitList(it)
         }
@@ -82,6 +88,12 @@ class RoomFragment : Fragment() {
             if (it != null) {
                 Toast.makeText(requireContext(), it, Toast.LENGTH_LONG).show()
                 viewModel.limpiarError()
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.cargarProductos()
             }
         }
     }

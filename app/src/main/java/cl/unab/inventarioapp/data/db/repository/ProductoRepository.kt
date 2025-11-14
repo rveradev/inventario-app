@@ -6,8 +6,10 @@ import kotlinx.coroutines.flow.Flow
 
 class ProductoRepository(private val dao: ProductoDao) {
 
-    // LEER - REACTIVO
-    val getAllProductos: Flow<List<Producto>> = dao.getAll()
+    // LEER
+    suspend fun getAllProductos() : List<Producto> {
+        return dao.getAll()
+    }
 
     // LEER por ID
     suspend fun getProductoById(id: Int): Producto? {

@@ -7,7 +7,6 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import cl.unab.inventarioapp.data.db.entity.Producto
-import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ProductoDao {
@@ -17,7 +16,7 @@ interface ProductoDao {
 
     // Leer
     @Query("SELECT * FROM productos ORDER BY id ASC")
-    fun getAll(): Flow<List<Producto>>
+    suspend fun getAll(): List<Producto>
 
     // Leer un producto por ID
     @Query("SELECT * FROM productos WHERE id = :productoId")
