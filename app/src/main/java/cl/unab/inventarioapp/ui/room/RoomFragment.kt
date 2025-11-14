@@ -15,6 +15,7 @@ import cl.unab.inventarioapp.data.db.AppDatabase
 import cl.unab.inventarioapp.data.db.entity.Producto
 import cl.unab.inventarioapp.data.db.repository.ProductoRepository
 import cl.unab.inventarioapp.databinding.FragmentRoomBinding
+import cl.unab.inventarioapp.ui.room.ProductoAdapter
 
 
 class RoomFragment : Fragment() {
