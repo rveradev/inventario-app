@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/navgraph">
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navgraph"
+    app:startDestination="@id/fragment_room">
+
+    <fragment
+        android:id="@+id/fragment_room"
+        android:name="cl.unab.inventarioapp.ui.room.RoomFragment"
+        android:label="Room"
+        tools:layout="@layout/fragment_room">
+        <action
+            android:id="@+id/action_roomFragment_to_updateFragment"
+            app:destination="@id/fragment_update" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/fragment_update"
+        android:name="cl.unab.inventarioapp.ui.room.UpdateFragment"
+        android:label="Modificar Producto"
+        tools:layout="@layout/fragment_update">
+        <argument
+            android:name="producto"
+            app:argType="cl.unab.inventarioapp.data.db.entity.Producto" />
+    </fragment>
 
 </navigation>

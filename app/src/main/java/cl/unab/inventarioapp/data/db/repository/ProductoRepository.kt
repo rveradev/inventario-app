@@ -30,7 +30,7 @@ class ProductoRepository(private val dao: ProductoDao) {
     }
 
     // ELIMINAR por ID
-    suspend fun deleteProductoById(id: Int) {
+    suspend fun eliminarProductoById(id: Int) {
         dao.deleteById(id)
     }
 
