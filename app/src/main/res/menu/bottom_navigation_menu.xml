@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/fragment_room"
+        android:enabled="true"
+        android:icon="@drawable/ic_database"
+        android:title="@string/room"/>
+    <item
+        android:id="@+id/fragment_retrofit"
+        android:enabled="true"
+        android:icon="@drawable/ic_cloud"
+        android:title="@string/retrofit"/>
+</menu>

@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">InventarioApp</string>
+    <string name="room">Room</string>
+    <string name="retrofit">Retrofit</string>
 </resources>
