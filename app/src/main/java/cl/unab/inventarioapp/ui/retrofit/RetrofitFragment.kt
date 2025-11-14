@@ -16,7 +16,6 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import cl.unab.inventarioapp.data.remote.model.Producto
 import cl.unab.inventarioapp.databinding.FragmentRetrofitBinding
-import cl.unab.inventarioapp.ui.retrofit.ProductoAdapter
 import kotlinx.coroutines.launch
 
 class RetrofitFragment : Fragment() {
@@ -82,7 +81,14 @@ class RetrofitFragment : Fragment() {
         viewModel.error.observe(viewLifecycleOwner) {
             if (it != null) {
                 Toast.makeText(requireContext(), it, Toast.LENGTH_LONG).show()
-                viewModel.limpiarError()
+                viewModel.clearError()
+            }
+        }
+
+        viewModel.healthStatus.observe(viewLifecycleOwner) { status ->
+            if (status != null) {
+                Toast.makeText(requireContext(), status, Toast.LENGTH_LONG).show()
+                viewModel.clearHealthStatus()
             }
         }
 
@@ -96,6 +102,10 @@ class RetrofitFragment : Fragment() {
     private fun setupListener() {
         binding.btnGuardar.setOnClickListener {
             guardarProducto()
+        }
+
+        binding.fabHealthCheck.setOnClickListener {
+            viewModel.checkApiHealth()
         }
     }
 

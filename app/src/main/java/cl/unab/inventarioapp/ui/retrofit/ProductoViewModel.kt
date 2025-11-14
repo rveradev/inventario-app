@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import cl.unab.inventarioapp.data.remote.model.Health
 import cl.unab.inventarioapp.data.remote.model.LastId
 import cl.unab.inventarioapp.data.remote.model.Producto
 import cl.unab.inventarioapp.data.remote.repository.ProductoRepository
@@ -21,6 +22,9 @@ class ProductoViewModel(
 
     private val _error = MutableLiveData<String?>(null)
     val error: LiveData<String?> = _error
+
+    private val _healthStatus = MutableLiveData<String?>(null)
+    val healthStatus: LiveData<String?> = _healthStatus
 
     fun cargarProductos() {
         if (_productos.value?.isNotEmpty() == true) return
@@ -137,7 +141,22 @@ class ProductoViewModel(
         }
     }
 
-    fun limpiarError() {
+    fun checkApiHealth() {
+        viewModelScope.launch {
+            try {
+                val statusMessage: Health = repository.checkHealth()
+                _healthStatus.postValue("API STATUS: ${statusMessage.status}")
+            } catch (e: Exception) {
+                _healthStatus.postValue("API ERROR: ${e.message}")
+            }
+        }
+    }
+
+    fun clearError() {
         _error.postValue(null)
+    }
+
+    fun clearHealthStatus() {
+        _healthStatus.postValue(null)
     }
 }
