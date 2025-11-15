@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navgraph"
+    app:startDestination="@id/fragment_room">
+
+    <fragment
+        android:id="@+id/fragment_room"
+        android:name="cl.unab.inventarioapp.ui.room.RoomFragment"
+        android:label="Room"
+        tools:layout="@layout/fragment_room">
+        <action
+            android:id="@+id/action_roomFragment_to_updateFragment"
+            app:destination="@id/fragment_update" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/fragment_update"
+        android:name="cl.unab.inventarioapp.ui.room.UpdateFragment"
+        android:label="Modificar Producto"
+        tools:layout="@layout/fragment_update">
+        <argument
+            android:name="producto"
+            app:argType="cl.unab.inventarioapp.data.db.entity.Producto" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/fragment_retrofit"
+        android:name="cl.unab.inventarioapp.ui.retrofit.RetrofitFragment"
+        android:label="Retrofit"
+        tools:layout="@layout/fragment_retrofit">
+        <action
+            android:id="@+id/action_retrofitFragment_to_UpdateFragment"
+            app:destination="@id/fragment_update2" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/fragment_update2"
+        android:name="cl.unab.inventarioapp.ui.retrofit.UpdateFragment"
+        android:label="Modificar Producto"
+        tools:layout="@layout/fragment_update2">
+        <argument
+            android:name="producto"
+            app:argType="cl.unab.inventarioapp.data.remote.model.Producto" />
+    </fragment>
+
+</navigation>
