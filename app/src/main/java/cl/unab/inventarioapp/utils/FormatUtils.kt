@@ -4,7 +4,11 @@ import java.text.NumberFormat
 import java.util.Locale
 
 fun Int.toCLPFormat(): String {
-    val chileLocale = Locale("es", "CL")
+    val chileLocale = Locale.Builder()
+        .setLanguage("es")
+        .setRegion("CL")
+        .build()
+
     val currencyFormat = NumberFormat.getCurrencyInstance(chileLocale)
     return currencyFormat.format(this)
 }
